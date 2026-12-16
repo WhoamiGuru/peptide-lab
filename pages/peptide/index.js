@@ -34,7 +34,7 @@ export class PeptidePage {
     getData() {
         ajax.get(peptideUrls.getPeptideById(this.id), (peptide, status) => {
             if (status !== 200) {
-                this.pageRoot.insertAdjacentHTML('beforeend', '<p class="empty">Пептид не найден</p>');
+                this.pageRoot.insertAdjacentHTML('beforeend', '<p class="empty col-12">Пептид не найден</p>');
                 return;
             }
             ajax.get(peptideUrls.getPeptides(), (list) => {

@@ -12,33 +12,33 @@ export class PeptideFormComponent {
         const value = (field) => escapeHtml(peptide && peptide[field] !== undefined ? peptide[field] : '');
         return (
             `
-            <form id="peptide-form" class="peptide-form" autocomplete="off">
+            <form id="peptide-form" class="peptide-form card shadow-sm p-4" autocomplete="off">
                 <h2>${peptide && peptide.id ? 'Редактирование пептида' : 'Новый пептид'}</h2>
 
-                <label>Название
-                    <input class="filter-input" name="peptideName" value="${value('peptideName')}">
+                <label class="form-label w-100 text-secondary">Название
+                    <input class="form-control" name="peptideName" value="${value('peptideName')}">
                 </label>
-                <label>Последовательность (через дефис)
-                    <input class="filter-input" name="aminoAcids"
+                <label class="form-label w-100 text-secondary">Последовательность (через дефис)
+                    <input class="form-control" name="aminoAcids"
                            value="${escapeHtml(peptide && peptide.aminoAcids ? concatenate(peptide.aminoAcids, '-') : '')}">
                 </label>
-                <label>Чистота, %
-                    <input class="filter-input" name="purityPercent" type="number" step="0.1" value="${value('purityPercent')}">
+                <label class="form-label w-100 text-secondary">Чистота, %
+                    <input class="form-control" name="purityPercent" type="number" step="0.1" value="${value('purityPercent')}">
                 </label>
-                <label>Мг во флаконе
-                    <input class="filter-input" name="vialMg" type="number" value="${value('vialMg')}">
+                <label class="form-label w-100 text-secondary">Мг во флаконе
+                    <input class="form-control" name="vialMg" type="number" value="${value('vialMg')}">
                 </label>
-                <label>Цена, ₽
-                    <input class="filter-input" name="pricePerVial" type="number" value="${value('pricePerVial')}">
+                <label class="form-label w-100 text-secondary">Цена, ₽
+                    <input class="form-control" name="pricePerVial" type="number" value="${value('pricePerVial')}">
                 </label>
-                <label>Номер партии
-                    <input class="filter-input" name="batchCode" value="${value('batchCode')}">
+                <label class="form-label w-100 text-secondary">Номер партии
+                    <input class="form-control" name="batchCode" value="${value('batchCode')}">
                 </label>
-                <label>Картинка
-                    <input class="filter-input" name="src" value="${value('src')}">
+                <label class="form-label w-100 text-secondary">Картинка
+                    <input class="form-control" name="src" value="${value('src')}">
                 </label>
-                <label>Описание
-                    <textarea class="filter-input" name="shortInfo" rows="3">${value('shortInfo')}</textarea>
+                <label class="form-label w-100 text-secondary">Описание
+                    <textarea class="form-control" name="shortInfo" rows="3">${value('shortInfo')}</textarea>
                 </label>
             </form>
             `
