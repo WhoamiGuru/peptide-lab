@@ -1,0 +1,147 @@
+{
+  "info": {
+    "name": "Peptides API (ЛР4)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET список пептидов",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/peptides",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "peptides"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET список с фильтрацией по названию",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/peptides?peptideName=BPC",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "peptides"
+          ],
+          "query": [
+            {
+              "key": "peptideName",
+              "value": "BPC"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET пептид по id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/peptides/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "peptides",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "POST добавление пептида",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/peptides",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "peptides"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"src\": \"assets/vials/ghk-cu.svg\",\n  \"peptideName\": \"Test-Peptide\",\n  \"aminoAcids\": [\n    \"Gly\",\n    \"Ala\"\n  ],\n  \"purityPercent\": 98.5,\n  \"vialMg\": 10,\n  \"pricePerVial\": 1000,\n  \"batchCode\": \"PEP-2612-9999\",\n  \"shortInfo\": \"Тестовый пептид, добавлен через Postman\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "PATCH редактирование пептида",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/peptides/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "peptides",
+            "1"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pricePerVial\": 3100\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "DELETE удаление пептида",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/peptides/10",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "peptides",
+            "10"
+          ]
+        }
+      }
+    }
+  ]
+}
