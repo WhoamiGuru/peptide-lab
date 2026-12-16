@@ -25,10 +25,9 @@ const getAllPeptides = (req, res) => {
     res.json(peptides);
 };
 
-// GET /peptides/:id
-const getPeptideById = (req, res) => {
-    const id = parseInt(req.params.id);
-    const peptide = peptidesService.findOne(id);
+// GET /peptides/:peptideName — поиск одного пептида по названию
+const getPeptideByName = (req, res) => {
+    const peptide = peptidesService.findOne(req.params.peptideName);
 
     if (!peptide) {
         return res.status(404).json({error: 'Пептид не найден'});
@@ -73,7 +72,7 @@ const deletePeptide = (req, res) => {
 
 module.exports = {
     getAllPeptides,
-    getPeptideById,
+    getPeptideByName,
     createPeptide,
     updatePeptide,
     deletePeptide

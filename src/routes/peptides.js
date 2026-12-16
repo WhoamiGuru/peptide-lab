@@ -4,7 +4,7 @@ const peptidesController = require('../controllers/peptidesController');
 
 // Маршруты ресурса /peptides
 router.get('/', peptidesController.getAllPeptides);
-router.get('/:id', peptidesController.getPeptideById);
+router.get('/:peptideName', peptidesController.getPeptideByName);
 router.post('/', peptidesController.createPeptide);
 router.patch('/:id', peptidesController.updatePeptide);
 router.delete('/:id', peptidesController.deletePeptide);

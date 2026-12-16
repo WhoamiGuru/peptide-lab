@@ -18,9 +18,13 @@ const findAll = (peptideName) => {
     return peptides;
 };
 
-const findOne = (id) => {
+// Поиск по peptideName (точное совпадение, регистр не важен).
+// Число, не найденное среди названий, считается id: так открывает карточку фронтенд из public.
+const findOne = (peptideName) => {
     const peptides = fileService.readData(dataFilePath);
-    return peptides.find((peptide) => peptide.id === id);
+    const name = peptideName.toLowerCase();
+    return peptides.find((peptide) => peptide.peptideName.toLowerCase() === name)
+        || peptides.find((peptide) => String(peptide.id) === peptideName);
 };
 
 const create = (peptideData) => {

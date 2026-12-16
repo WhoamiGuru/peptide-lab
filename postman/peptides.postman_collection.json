@@ -49,18 +49,18 @@
       }
     },
     {
-      "name": "GET пептид по id",
+      "name": "GET пептид по названию",
       "request": {
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{baseUrl}}/peptides/1",
+          "raw": "{{baseUrl}}/peptides/Selank",
           "host": [
             "{{baseUrl}}"
           ],
           "path": [
             "peptides",
-            "1"
+            "Selank"
           ]
         }
       }
