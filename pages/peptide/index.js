@@ -36,7 +36,7 @@ export class PeptidePage {
 
         const peptide = peptideStore.getById(this.id);
         if (!peptide) {
-            this.pageRoot.insertAdjacentHTML('beforeend', '<p class="empty">Пептид не найден</p>');
+            this.pageRoot.insertAdjacentHTML('beforeend', '<p class="empty col-12">Пептид не найден</p>');
             return;
         }
 

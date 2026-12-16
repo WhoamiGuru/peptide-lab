@@ -27,7 +27,7 @@ export class MainPage {
                     <p>Каталог исследовательских пептидов. Данные учебные, только для научных целей.</p>
                 </section>
                 <div class="toolbar" id="peptide-toolbar"></div>
-                <div class="peptide-grid" id="peptide-cards"></div>
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4 peptide-grid" id="peptide-cards"></div>
             </div>
             `
         );
@@ -38,7 +38,7 @@ export class MainPage {
         const peptides = peptideStore.getAll(this.nameQuery);
 
         if (peptides.length === 0) {
-            this.cardsRoot.insertAdjacentHTML('beforeend', '<p class="empty">Ничего не найдено</p>');
+            this.cardsRoot.insertAdjacentHTML('beforeend', '<p class="empty col-12">Ничего не найдено</p>');
             return;
         }
 
@@ -91,7 +91,7 @@ export class MainPage {
 
         toolbar.insertAdjacentHTML(
             'beforeend',
-            '<button id="peptide-add" class="btn-main" type="button">+ Добавить</button>'
+            '<button id="peptide-add" class="btn btn-primary" type="button">+ Добавить</button>'
         );
         document.getElementById('peptide-add').addEventListener('click', this.clickAdd.bind(this));
 
