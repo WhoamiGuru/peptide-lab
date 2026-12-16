@@ -140,3 +140,20 @@ body {
 @media (max-width: 760px) {
     .peptide-details { grid-template-columns: 1fr; }
 }
+
+.stats { margin: 0; padding: 0 7vw; color: var(--muted); font-size: 14px; }
+
+.viewer { margin-top: 14px; }
+.viewer__canvas {
+    height: 340px;
+    border-radius: 16px;
+    background: radial-gradient(circle at 50% 30%, #0a2f7a, var(--navy));
+    overflow: hidden;
+}
+.viewer__canvas canvas { display: block; }
+.viewer__status { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+
+.compare { margin: 18px 0 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.compare label { color: var(--muted); font-size: 14px; }
+.compare select { max-width: 200px; flex: none; }
+.compare__result { flex-basis: 100%; margin: 4px 0 0; color: var(--blue-dark); font-weight: 600; }

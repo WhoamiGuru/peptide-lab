@@ -3,6 +3,7 @@ import {FilterBarComponent} from "../../components/filter-bar/index.js";
 import {PeptideCardComponent} from "../../components/peptide-card/index.js";
 import {PeptidePage} from "../peptide/index.js";
 import {peptideStore} from "../../modules/peptideStore.js";
+import {getAverage} from "../../modules/hw1.js";
 
 export class MainPage {
     constructor(parent) {
@@ -27,15 +28,25 @@ export class MainPage {
                     <p>Каталог исследовательских пептидов. Данные учебные, только для научных целей.</p>
                 </section>
                 <div class="toolbar" id="peptide-toolbar"></div>
+                <p class="stats" id="peptide-stats"></p>
                 <div class="peptide-grid" id="peptide-cards"></div>
             </div>
             `
         );
     }
 
+    renderStats(peptides) {
+        const stats = document.getElementById('peptide-stats');
+        const averagePurity = getAverage(peptides.map((item) => item.purityPercent));
+        stats.textContent = peptides.length
+            ? `Найдено: ${peptides.length} · средняя чистота: ${averagePurity.toFixed(2)}%`
+            : '';
+    }
+
     renderCards() {
         this.cardsRoot.innerHTML = '';
         const peptides = peptideStore.getAll(this.nameQuery);
+        this.renderStats(peptides);
 
         if (peptides.length === 0) {
             this.cardsRoot.insertAdjacentHTML('beforeend', '<p class="empty">Ничего не найдено</p>');

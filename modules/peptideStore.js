@@ -1,4 +1,5 @@
 import {peptideList} from "../data/peptides.js";
+import {generateBatchCode} from "./hw1.js";
 
 // Хранилище на mock-данных: пока нет бэкенда, список живёт в памяти страницы.
 class PeptideStore {
@@ -25,7 +26,8 @@ class PeptideStore {
             return null;
         }
         const nextId = Math.max(...this.items.map((item) => item.id)) + 1;
-        const copy = {...first, aminoAcids: [...first.aminoAcids], id: nextId};
+        const batchCode = generateBatchCode(this.items.map((item) => item.batchCode));
+        const copy = {...first, aminoAcids: [...first.aminoAcids], id: nextId, batchCode};
         this.items.push(copy);
         return copy;
     }
