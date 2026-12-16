@@ -136,3 +136,87 @@ export function generateBatchCode(existingCodes, random = Math.random) {
     } while (used.has(code));
     return code;
 }
+
+// ---------- Задачи 3 уровня (для группы ИУ5: 3.1–3.6) ----------
+
+// 3.1 merge: объединяет любое количество объектов; при совпадении поля остаётся значение, которое встретилось раньше
+export function merge(...objects) {
+    const result = {};
+    objects.forEach((object) => {
+        Object.keys(object).forEach((key) => {
+            if (!Object.prototype.hasOwnProperty.call(result, key)) {
+                result[key] = object[key];
+            }
+        });
+    });
+    return result;
+}
+
+// 3.2 inverse: разворачивает массив. Положительное число — первые n элементов остаются на месте,
+// отрицательное — на месте остаются |n| элементов в конце.
+export function inverse(arr, count = 0) {
+    const keep = Math.min(Math.abs(count), arr.length);
+    if (count >= 0) {
+        return [...arr.slice(0, keep), ...arr.slice(keep).reverse()];
+    }
+    return [...arr.slice(0, arr.length - keep).reverse(), ...arr.slice(arr.length - keep)];
+}
+
+// 3.3 flatten: массив массивов любой вложенности -> плоский массив
+export function flatten(arr) {
+    const result = [];
+    arr.forEach((item) => {
+        if (Array.isArray(item)) {
+            result.push(...flatten(item));
+        } else {
+            result.push(item);
+        }
+    });
+    return result;
+}
+
+// 3.4 sort: буквы в словах по алфавиту, затем слова в предложении; первая буква прописная, остальные строчные
+export function sort(sentence) {
+    return sentence
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .map((word) => {
+            const letters = word.toLowerCase().split('').sort().join('');
+            return letters.charAt(0).toUpperCase() + letters.slice(1);
+        })
+        .sort()
+        .join(' ');
+}
+
+// 3.5 anagram: группы слов-анаграмм (только группы из 2+ слов), слова и группы отсортированы
+export function anagram(words) {
+    const groups = new Map();
+    words.forEach((word) => {
+        const key = word.toLowerCase().split('').sort().join('');
+        if (!groups.has(key)) {
+            groups.set(key, []);
+        }
+        groups.get(key).push(word);
+    });
+    return [...groups.values()]
+        .filter((group) => group.length > 1)
+        .map((group) => [...group].sort())
+        .sort((first, second) => first[0].localeCompare(second[0]));
+}
+
+// 3.6 rle: RLE-сжатие строки, «AAABCC» -> «A3BC2» (единичная серия записывается без числа)
+export function rle(text) {
+    let result = '';
+    let index = 0;
+    while (index < text.length) {
+        let end = index;
+        while (end < text.length && text[end] === text[index]) {
+            end++;
+        }
+        const length = end - index;
+        result += text[index] + (length > 1 ? length : '');
+        index = end;
+    }
+    return result;
+}

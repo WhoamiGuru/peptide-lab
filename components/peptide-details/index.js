@@ -1,5 +1,6 @@
 import {escapeHtml} from "../../modules/html.js";
-import {concatenate} from "../../modules/hw1.js";
+import {concatenate, countIdentic, rle} from "../../modules/hw1.js";
+import {toOneLetter} from "../../modules/aminoAcids.js";
 
 // Подробная информация о пептиде (страница «Подробнее»)
 export class PeptideDetailsComponent {
@@ -22,6 +23,8 @@ export class PeptideDetailsComponent {
                         <tr><th>Последовательность</th><td>${escapeHtml(concatenate(peptide.aminoAcids, '-'))}</td></tr>
                         <tr><th>Длина цепи</th><td>${peptide.aminoAcids.length} аминокислотных остатков</td></tr>
                         <tr><th>Уникальных остатков</th><td>${new Set(peptide.aminoAcids).size}</td></tr>
+                        <tr><th>Повторяющихся остатков</th><td>${countIdentic(peptide.aminoAcids)}</td></tr>
+                        <tr><th>Код (1 буква, RLE)</th><td>${escapeHtml(rle(toOneLetter(peptide.aminoAcids)))}</td></tr>
                         <tr><th>Содержимое флакона</th><td>${peptide.vialMg} мг</td></tr>
                         <tr><th>Номер партии</th><td>${escapeHtml(peptide.batchCode)}</td></tr>
                         <tr><th>Цена</th><td>${peptide.pricePerVial} ₽</td></tr>
