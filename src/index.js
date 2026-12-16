@@ -19,6 +19,22 @@ app.use((req, res, next) => {
     next();
 });
 
+// CORS: фронтенд ЛР5 работает на другом порту (5500) и обращается к этому API
+app.use((req, res, next) => {
+    const origin = req.headers.origin;
+    if (origin && /^http:\/\/(localhost|127\.0\.0\.1):5500$/.test(origin)) {
+        res.set({
+            'Access-Control-Allow-Origin': origin,
+            'Access-Control-Allow-Methods': 'GET,POST,PATCH,DELETE',
+            'Access-Control-Allow-Headers': 'Content-Type'
+        });
+        if (req.method === 'OPTIONS') {
+            return res.sendStatus(204);
+        }
+    }
+    next();
+});
+
 // 3. Маршруты API
 app.use('/peptides', peptidesRouter);
 
