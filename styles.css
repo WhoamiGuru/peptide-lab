@@ -84,3 +84,14 @@
 .peptide-form h2 { margin: 0; }
 .peptide-form textarea { resize: vertical; }
 .form-message { min-height: 20px; color: var(--bs-danger); font-size: 14px; }
+
+.peptide-carousel-wrap { padding: 28px 7vw 0; }
+.peptide-carousel-wrap .carousel { overflow: hidden; border-radius: 16px; background: var(--navy); color: #fff; }
+.peptide-slide { display: flex; align-items: center; justify-content: center; gap: 40px; height: 360px; padding: 24px 12% 48px; }
+.peptide-slide__img { width: 260px; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+.peptide-slide h2 { margin: 10px 0 8px; }
+.peptide-slide p { max-width: 420px; color: #c5d3ea; }
+@media (max-width: 767px) {
+    .peptide-slide { flex-direction: column; gap: 12px; height: 460px; text-align: center; }
+    .peptide-slide__img { width: 180px; }
+}

@@ -1,6 +1,7 @@
 import {HeaderComponent} from "../../components/header/index.js";
 import {FilterBarComponent} from "../../components/filter-bar/index.js";
 import {PeptideCardComponent} from "../../components/peptide-card/index.js";
+import {CarouselComponent} from "../../components/carousel/index.js";
 import {PeptidePage} from "../peptide/index.js";
 import {peptideStore} from "../../modules/peptideStore.js";
 
@@ -8,6 +9,7 @@ export class MainPage {
     constructor(parent) {
         this.parent = parent;
         this.nameQuery = '';
+        this.carousel = null;
     }
 
     get pageRoot() {
@@ -26,11 +28,16 @@ export class MainPage {
                     <h1>PeptLab,<br>Research Use Peptides</h1>
                     <p>Каталог исследовательских пептидов. Данные учебные, только для научных целей.</p>
                 </section>
+                <div class="peptide-carousel-wrap" id="peptide-carousel-root"></div>
                 <div class="toolbar" id="peptide-toolbar"></div>
                 <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4 peptide-grid" id="peptide-cards"></div>
             </div>
             `
         );
+    }
+
+    renderCarousel() {
+        this.carousel.render(peptideStore.getAll(), this.clickCard.bind(this));
     }
 
     renderCards() {
@@ -53,6 +60,7 @@ export class MainPage {
     }
 
     clickCard(event) {
+        this.carousel.destroy();
         const peptideId = event.target.dataset.id;
 
         const peptidePage = new PeptidePage(this.parent, peptideId);
@@ -61,11 +69,13 @@ export class MainPage {
 
     clickRemove(event) {
         peptideStore.remove(event.target.dataset.id);
+        this.renderCarousel();
         this.renderCards();
     }
 
     clickAdd() {
         peptideStore.addCopyOfFirst();
+        this.renderCarousel();
         this.renderCards();
     }
 
@@ -75,6 +85,7 @@ export class MainPage {
     }
 
     render() {
+        this.carousel?.destroy();
         this.parent.innerHTML = '';
 
         const header = new HeaderComponent(this.parent);
@@ -95,6 +106,8 @@ export class MainPage {
         );
         document.getElementById('peptide-add').addEventListener('click', this.clickAdd.bind(this));
 
+        this.carousel = new CarouselComponent(document.getElementById('peptide-carousel-root'));
+        this.renderCarousel();
         this.renderCards();
     }
 }
