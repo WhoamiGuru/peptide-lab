@@ -2,17 +2,16 @@ import {HeaderComponent} from "../../components/header/index.js";
 import {FilterBarComponent} from "../../components/filter-bar/index.js";
 import {PeptideCardComponent} from "../../components/peptide-card/index.js";
 import {PeptidePage} from "../peptide/index.js";
-import {peptideStore} from "../../modules/peptideStore.js";
+import {PeptideFormPage} from "../peptide-form/index.js";
+import {ajax} from "../../modules/ajax.js";
+import {peptideUrls} from "../../modules/peptideUrls.js";
 import {getAverage} from "../../modules/hw1.js";
 
 export class MainPage {
     constructor(parent) {
         this.parent = parent;
         this.nameQuery = '';
-    }
-
-    get pageRoot() {
-        return document.getElementById('main-page');
+        this.filterTimer = null;
     }
 
     get cardsRoot() {
@@ -25,7 +24,7 @@ export class MainPage {
             <div id="main-page">
                 <section class="hero">
                     <h1>PeptLab,<br>Research Use Peptides</h1>
-                    <p>Каталог исследовательских пептидов. Данные учебные, только для научных целей.</p>
+                    <p>Каталог исследовательских пептидов. Данные приходят с сервера по API.</p>
                 </section>
                 <div class="toolbar" id="peptide-toolbar"></div>
                 <p class="stats" id="peptide-stats"></p>
@@ -35,18 +34,30 @@ export class MainPage {
         );
     }
 
-    renderStats(peptides) {
-        const stats = document.getElementById('peptide-stats');
-        const averagePurity = getAverage(peptides.map((item) => item.purityPercent));
-        stats.textContent = peptides.length
-            ? `Найдено: ${peptides.length} · средняя чистота: ${averagePurity.toFixed(2)}%`
-            : '';
+    // Получаем список с сервера (GET /peptides?peptideName=...)
+    getData() {
+        ajax.get(peptideUrls.getPeptides(this.nameQuery), (data, status) => {
+            if (status !== 200 || !Array.isArray(data)) {
+                this.renderError(status);
+                return;
+            }
+            this.renderData(data);
+        });
     }
 
-    renderCards() {
+    renderError(status) {
+        document.getElementById('peptide-stats').textContent = '';
+        this.cardsRoot.innerHTML =
+            `<p class="empty">Не удалось получить данные (код ${status}). Запущен ли сервер ЛР4 на порту 3000?</p>`;
+    }
+
+    renderData(peptides) {
         this.cardsRoot.innerHTML = '';
-        const peptides = peptideStore.getAll(this.nameQuery);
-        this.renderStats(peptides);
+
+        const averagePurity = getAverage(peptides.map((item) => item.purityPercent));
+        document.getElementById('peptide-stats').textContent = peptides.length
+            ? `Найдено: ${peptides.length} · средняя чистота: ${averagePurity.toFixed(2)}%`
+            : '';
 
         if (peptides.length === 0) {
             this.cardsRoot.insertAdjacentHTML('beforeend', '<p class="empty">Ничего не найдено</p>');
@@ -64,25 +75,27 @@ export class MainPage {
     }
 
     clickCard(event) {
-        const peptideId = event.target.dataset.id;
-
-        const peptidePage = new PeptidePage(this.parent, peptideId);
+        const peptidePage = new PeptidePage(this.parent, event.target.dataset.id);
         peptidePage.render();
     }
 
+    // DELETE /peptides/:id, затем перерисовываем список
     clickRemove(event) {
-        peptideStore.remove(event.target.dataset.id);
-        this.renderCards();
+        ajax.delete(peptideUrls.removePeptideById(event.target.dataset.id), () => {
+            this.getData();
+        });
     }
 
     clickAdd() {
-        peptideStore.addCopyOfFirst();
-        this.renderCards();
+        const formPage = new PeptideFormPage(this.parent, null);
+        formPage.render();
     }
 
+    // Фильтр: отправляем запрос с query-параметром, с небольшой задержкой при наборе
     changeFilter(value) {
         this.nameQuery = value;
-        this.renderCards();
+        clearTimeout(this.filterTimer);
+        this.filterTimer = setTimeout(() => this.getData(), 250);
     }
 
     render() {
@@ -90,8 +103,8 @@ export class MainPage {
 
         const header = new HeaderComponent(this.parent);
         header.render(() => {
-            this.nameQuery = '';
-            this.render();
+            const mainPage = new MainPage(this.parent);
+            mainPage.render();
         });
 
         this.parent.insertAdjacentHTML('beforeend', this.getHTML());
@@ -106,6 +119,6 @@ export class MainPage {
         );
         document.getElementById('peptide-add').addEventListener('click', this.clickAdd.bind(this));
 
-        this.renderCards();
+        this.getData();
     }
 }

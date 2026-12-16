@@ -34,6 +34,7 @@ export class PeptideDetailsComponent {
                         <button id="compare-button" class="btn-main" type="button">Сравнить</button>
                         <p id="compare-result" class="compare__result"></p>
                     </div>
+                    <button id="peptide-edit" class="btn-main btn-main--ghost" type="button">Редактировать</button>
                     <p class="ruo">Только для научных исследований (Research Use Only).</p>
                 </div>
             </section>
@@ -41,12 +42,15 @@ export class PeptideDetailsComponent {
         );
     }
 
-    render(peptide, others, compareListener) {
+    render(peptide, others, compareListener, editListener) {
         this.parent.insertAdjacentHTML('beforeend', this.getHTML(peptide, others));
         document
             .getElementById('compare-button')
             .addEventListener('click', () => {
                 compareListener(document.getElementById('compare-select').value);
             });
+        document
+            .getElementById('peptide-edit')
+            .addEventListener('click', editListener);
     }
 }
