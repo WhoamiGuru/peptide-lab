@@ -7,7 +7,7 @@ export class FilterBarComponent {
     getHTML() {
         return (
             `
-            <input id="peptide-filter" class="filter-input" type="search"
+            <input id="peptide-filter" class="form-control" type="search"
                    placeholder="Найти пептид по названию…" autocomplete="off">
             `
         );
