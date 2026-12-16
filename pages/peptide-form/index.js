@@ -1,8 +1,7 @@
 import {HeaderComponent} from "../../components/header/index.js";
 import {PeptideFormComponent} from "../../components/peptide-form/index.js";
 import {MainPage} from "../main/index.js";
-import {ajax} from "../../modules/ajax.js";
-import {peptideUrls} from "../../modules/peptideUrls.js";
+import {api} from "../../modules/api.js";
 import {generateBatchCode} from "../../modules/hw1.js";
 
 // Страница добавления (id === null) и редактирования пептида
@@ -29,29 +28,49 @@ export class PeptideFormPage {
         mainPage.render();
     }
 
-    getData() {
-        if (this.id !== null) {
-            // редактирование: подставляем данные пептида в поля
-            ajax.get(peptideUrls.getPeptideById(this.id), (peptide, status) => {
-                if (status !== 200) {
-                    this.pageRoot.insertAdjacentHTML('beforeend', '<p class="empty">Пептид не найден</p>');
-                    return;
-                }
-                this.renderForm(peptide);
-            });
-            return;
-        }
+    async getData() {
+        try {
+            if (this.id !== null) {
+                // редактирование: подставляем данные пептида в поля
+                this.renderForm(await api.getPeptideById(this.id));
+                return;
+            }
 
-        // добавление: предлагаем уникальный номер партии (по списку с сервера)
-        ajax.get(peptideUrls.getPeptides(), (list) => {
-            const codes = Array.isArray(list) ? list.map((item) => item.batchCode) : [];
+            // добавление: предлагаем уникальный номер партии (по списку с сервера)
+            const list = await api.getPeptides();
+            const codes = list.map((item) => item.batchCode);
             this.renderForm({batchCode: generateBatchCode(codes), src: 'assets/vials/ghk-cu.svg'});
-        });
+        } catch (error) {
+            this.pageRoot.insertAdjacentHTML('beforeend', '<p class="empty">Не удалось загрузить данные</p>');
+        }
     }
 
     renderForm(peptide) {
-        const form = new PeptideFormComponent(this.pageRoot);
-        form.render(peptide);
+        this.form = new PeptideFormComponent(this.pageRoot);
+        this.form.render(peptide, this.clickSave.bind(this));
+    }
+
+    // Сохранение: POST для нового пептида, PATCH для существующего
+    async clickSave(data) {
+        if (!data.peptideName || data.aminoAcids.length === 0 || !data.batchCode) {
+            this.form.showMessage('Заполните название, последовательность и номер партии');
+            return;
+        }
+        if ([data.purityPercent, data.vialMg, data.pricePerVial].some((value) => Number.isNaN(value))) {
+            this.form.showMessage('Чистота, масса и цена должны быть числами');
+            return;
+        }
+
+        try {
+            if (this.id === null) {
+                await api.createPeptide(data);
+            } else {
+                await api.updatePeptide(this.id, data);
+            }
+            this.clickHome();
+        } catch (error) {
+            this.form.showMessage(`Не удалось сохранить: ${error.message}`);
+        }
     }
 
     render() {

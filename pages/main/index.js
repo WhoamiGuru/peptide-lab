@@ -3,8 +3,7 @@ import {FilterBarComponent} from "../../components/filter-bar/index.js";
 import {PeptideCardComponent} from "../../components/peptide-card/index.js";
 import {PeptidePage} from "../peptide/index.js";
 import {PeptideFormPage} from "../peptide-form/index.js";
-import {ajax} from "../../modules/ajax.js";
-import {peptideUrls} from "../../modules/peptideUrls.js";
+import {api} from "../../modules/api.js";
 import {getAverage} from "../../modules/hw1.js";
 
 export class MainPage {
@@ -24,7 +23,7 @@ export class MainPage {
             <div id="main-page">
                 <section class="hero">
                     <h1>PeptLab,<br>Research Use Peptides</h1>
-                    <p>Каталог исследовательских пептидов. Данные приходят с сервера по API.</p>
+                    <p>Каталог исследовательских пептидов. Данные приходят с сервера по API (fetch).</p>
                 </section>
                 <div class="toolbar" id="peptide-toolbar"></div>
                 <p class="stats" id="peptide-stats"></p>
@@ -34,15 +33,14 @@ export class MainPage {
         );
     }
 
-    // Получаем список с сервера (GET /peptides?peptideName=...)
-    getData() {
-        ajax.get(peptideUrls.getPeptides(this.nameQuery), (data, status) => {
-            if (status !== 200 || !Array.isArray(data)) {
-                this.renderError(status);
-                return;
-            }
-            this.renderData(data);
-        });
+    // Получаем список с сервера (GET /peptides?peptideName=...) через fetch
+    async getData() {
+        try {
+            const peptides = await api.getPeptides(this.nameQuery);
+            this.renderData(peptides);
+        } catch (error) {
+            this.renderError(error.status);
+        }
     }
 
     renderError(status) {
@@ -80,10 +78,13 @@ export class MainPage {
     }
 
     // DELETE /peptides/:id, затем перерисовываем список
-    clickRemove(event) {
-        ajax.delete(peptideUrls.removePeptideById(event.target.dataset.id), () => {
-            this.getData();
-        });
+    async clickRemove(event) {
+        try {
+            await api.removePeptide(event.target.dataset.id);
+        } catch (error) {
+            console.error(error);
+        }
+        this.getData();
     }
 
     clickAdd() {

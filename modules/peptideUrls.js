@@ -1,7 +1,10 @@
-// Все адреса API в одном месте: при смене сервера достаточно поправить baseUrl
+// Все адреса API в одном месте.
+// baseUrl пустой: запросы идут на тот же адрес, откуда загружена страница.
+// В режиме разработки Vite проксирует /peptides на бэкенд (см. vite.config.js),
+// в продакшене фронтенд раздаётся самим бэкендом — CORS не нужен.
 class PeptideUrls {
     constructor() {
-        this.baseUrl = 'http://localhost:3000';
+        this.baseUrl = '';
     }
 
     getPeptides(peptideName = '') {

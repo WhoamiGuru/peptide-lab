@@ -2,7 +2,7 @@ import {escapeHtml} from "../../modules/html.js";
 import {concatenate} from "../../modules/hw1.js";
 
 // Форма добавления/редактирования пептида.
-// Поля работают, но кнопки «Сохранить» пока нет — она появится в ЛР6 (fetch).
+// Кнопка «Сохранить» отправляет данные на сервер через fetch (POST / PATCH).
 export class PeptideFormComponent {
     constructor(parent) {
         this.parent = parent;
@@ -40,12 +40,37 @@ export class PeptideFormComponent {
                 <label>Описание
                     <textarea class="filter-input" name="shortInfo" rows="3">${value('shortInfo')}</textarea>
                 </label>
+                <p id="form-message" class="form-message"></p>
+                <button id="peptide-save" class="btn-main" type="submit">Сохранить</button>
             </form>
             `
         );
     }
 
-    render(peptide) {
+    // Собираем значения полей в объект пептида
+    getFormData() {
+        const fields = new FormData(document.getElementById('peptide-form'));
+        return {
+            src: String(fields.get('src')).trim(),
+            peptideName: String(fields.get('peptideName')).trim(),
+            aminoAcids: String(fields.get('aminoAcids')).split('-').map((item) => item.trim()).filter(Boolean),
+            purityPercent: Number(fields.get('purityPercent')),
+            vialMg: Number(fields.get('vialMg')),
+            pricePerVial: Number(fields.get('pricePerVial')),
+            batchCode: String(fields.get('batchCode')).trim(),
+            shortInfo: String(fields.get('shortInfo')).trim()
+        };
+    }
+
+    showMessage(text) {
+        document.getElementById('form-message').textContent = text;
+    }
+
+    render(peptide, saveListener) {
         this.parent.insertAdjacentHTML('beforeend', this.getHTML(peptide));
+        document.getElementById('peptide-form').addEventListener('submit', (event) => {
+            event.preventDefault();
+            saveListener(this.getFormData());
+        });
     }
 }

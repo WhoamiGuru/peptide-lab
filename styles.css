@@ -172,3 +172,5 @@ body {
 .peptide-form label { display: grid; gap: 6px; color: var(--muted); font-size: 14px; }
 .peptide-form .filter-input { max-width: none; color: var(--ink); }
 .peptide-form textarea { resize: vertical; }
+
+.form-message { min-height: 20px; margin: 0; color: var(--danger); font-size: 14px; }

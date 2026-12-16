@@ -3,8 +3,7 @@ import {PeptideDetailsComponent} from "../../components/peptide-details/index.js
 import {PeptideViewerComponent} from "../../components/peptide-viewer/index.js";
 import {MainPage} from "../main/index.js";
 import {PeptideFormPage} from "../peptide-form/index.js";
-import {ajax} from "../../modules/ajax.js";
-import {peptideUrls} from "../../modules/peptideUrls.js";
+import {api} from "../../modules/api.js";
 import {isEqual} from "../../modules/hw1.js";
 
 export class PeptidePage {
@@ -30,17 +29,17 @@ export class PeptidePage {
         mainPage.render();
     }
 
-    // GET /peptides/:id, затем GET /peptides (для списка сравнения)
-    getData() {
-        ajax.get(peptideUrls.getPeptideById(this.id), (peptide, status) => {
-            if (status !== 200) {
-                this.pageRoot.insertAdjacentHTML('beforeend', '<p class="empty">Пептид не найден</p>');
-                return;
-            }
-            ajax.get(peptideUrls.getPeptides(), (list) => {
-                this.renderData(peptide, Array.isArray(list) ? list : []);
-            });
-        });
+    // GET /peptides/:id и GET /peptides (для списка сравнения) — параллельно через Promise.all
+    async getData() {
+        try {
+            const [peptide, list] = await Promise.all([
+                api.getPeptideById(this.id),
+                api.getPeptides()
+            ]);
+            this.renderData(peptide, list);
+        } catch (error) {
+            this.pageRoot.insertAdjacentHTML('beforeend', '<p class="empty">Пептид не найден</p>');
+        }
     }
 
     renderData(peptide, list) {
