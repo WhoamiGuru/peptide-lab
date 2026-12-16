@@ -27,7 +27,7 @@ export class MainPage {
                 </section>
                 <div class="toolbar" id="peptide-toolbar"></div>
                 <p class="stats" id="peptide-stats"></p>
-                <div class="peptide-grid" id="peptide-cards"></div>
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4 peptide-grid" id="peptide-cards"></div>
             </div>
             `
         );
@@ -46,7 +46,7 @@ export class MainPage {
     renderError(status) {
         document.getElementById('peptide-stats').textContent = '';
         this.cardsRoot.innerHTML =
-            `<p class="empty">Не удалось получить данные (код ${status}). Запущен ли сервер ЛР4 на порту 3000?</p>`;
+            `<p class="empty col-12">Не удалось получить данные (код ${status}). Запущен ли сервер ЛР4 на порту 3000?</p>`;
     }
 
     renderData(peptides) {
@@ -58,7 +58,7 @@ export class MainPage {
             : '';
 
         if (peptides.length === 0) {
-            this.cardsRoot.insertAdjacentHTML('beforeend', '<p class="empty">Ничего не найдено</p>');
+            this.cardsRoot.insertAdjacentHTML('beforeend', '<p class="empty col-12">Ничего не найдено</p>');
             return;
         }
 
@@ -116,7 +116,7 @@ export class MainPage {
 
         toolbar.insertAdjacentHTML(
             'beforeend',
-            '<button id="peptide-add" class="btn-main" type="button">+ Добавить</button>'
+            '<button id="peptide-add" class="btn btn-primary" type="button">+ Добавить</button>'
         );
         document.getElementById('peptide-add').addEventListener('click', this.clickAdd.bind(this));
 

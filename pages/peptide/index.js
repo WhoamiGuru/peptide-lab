@@ -38,7 +38,7 @@ export class PeptidePage {
             ]);
             this.renderData(peptide, list);
         } catch (error) {
-            this.pageRoot.insertAdjacentHTML('beforeend', '<p class="empty">Пептид не найден</p>');
+            this.pageRoot.insertAdjacentHTML('beforeend', '<p class="empty col-12">Пептид не найден</p>');
         }
     }
 
