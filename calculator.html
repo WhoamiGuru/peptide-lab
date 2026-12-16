@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>PeptCalc — калькулятор</title>
     <link rel="stylesheet" href="style.css">
+    <script type="text/javascript" src="script.js"></script>
 </head>
 
 <body>
@@ -33,6 +34,13 @@
             <div id="result" class="result">0</div>
 
             <div class="calculator__buttons">
+                <div class="row">
+                    <button id="btn_op_back" class="my-btn secondary" title="Стереть цифру">⌫</button>
+                    <button id="btn_op_sqrt" class="my-btn secondary" title="Квадратный корень">√</button>
+                    <button id="btn_op_square" class="my-btn secondary" title="Возведение в квадрат">x²</button>
+                    <button id="btn_op_peptide_mass" class="my-btn primary" title="Масса пептида из n аминокислотных остатков, Да">Mr</button>
+                </div>
+
                 <div class="row">
                     <button id="btn_op_clear" class="my-btn secondary">C</button>
                     <button id="btn_op_sign" class="my-btn secondary">+/-</button>
@@ -71,8 +79,11 @@
 
         <section id="about" class="about">
             <h2>О работе</h2>
-            <p>Цель: знакомство с <mark>HTML</mark> и <mark>CSS</mark>. Стилистика (цвета, скругления, hover)
+            <p>Цель: знакомство с <mark>HTML</mark>, <mark>CSS</mark> и <mark>JavaScript</mark>. Стилистика (цвета, скругления, hover)
                 повторяет интернет-магазин исследовательских пептидов.</p>
+            <p><b>Mr</b> — индивидуальная операция: приближённая молекулярная масса пептида из
+                <i>n</i> аминокислотных остатков, Да: 110·n + 18,015 (средняя масса остатка + вода).
+                Введите n и нажмите <b>Mr</b>.</p>
             <details>
                 <summary>Автор</summary>
                 <p>Группа ИБМ3-54Б · преподаватель Бурмистрова М. В.</p>
@@ -80,7 +91,7 @@
         </section>
     </main>
 
-    <footer class="footer">ЛР1 выполнена · ИБМ3-54Б</footer>
+    <footer class="footer">ЛР2 выполнена · ИБМ3-54Б</footer>
 </body>
 
 </html>
