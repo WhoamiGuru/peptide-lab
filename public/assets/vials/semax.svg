@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#04101f"/><stop offset="1" stop-color="#0a2f7a"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f7bff"/><stop offset=".45" stop-color="#7fb2ff"/><stop offset="1" stop-color="#0b46c9"/></linearGradient>
+<linearGradient id="cap" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d96a3"/><stop offset=".5" stop-color="#e8ecf2"/><stop offset="1" stop-color="#6c7480"/></linearGradient>
+</defs>
+<rect width="300" height="300" fill="url(#bg)"/>
+<circle cx="230" cy="70" r="90" fill="#0057ff" opacity=".18"/>
+<ellipse cx="150" cy="268" rx="62" ry="9" fill="#000" opacity=".35"/>
+<rect x="116" y="38" width="68" height="26" rx="6" fill="#0057ff"/>
+<rect x="112" y="60" width="76" height="14" rx="3" fill="url(#cap)"/>
+<rect x="104" y="72" width="92" height="190" rx="16" fill="url(#glass)"/>
+<rect x="104" y="112" width="92" height="104" fill="#0057ff" opacity=".92"/>
+<text x="150" y="140" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="20" fill="#fff">Semax</text>
+<text x="150" y="160" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="7" fill="#cfe0ff">Met-Glu-His-Phe-Pro-…</text>
+<rect x="110" y="176" width="80" height="14" rx="7" fill="none" stroke="#fff" stroke-width="1" opacity=".85"/>
+<text x="150" y="186" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="6" fill="#fff">RESEARCH USE ONLY</text>
+<rect x="112" y="80" width="8" height="170" rx="4" fill="#fff" opacity=".28"/>
+</svg>

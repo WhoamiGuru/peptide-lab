@@ -38,9 +38,9 @@ export class PeptideDetailsComponent {
                         <button id="compare-button" class="btn btn-primary" type="button">Сравнить</button>
                         <p id="compare-result" class="w-100 m-0 fw-semibold text-primary"></p>
                     </div>
+                    <button id="peptide-edit" class="btn btn-outline-primary" type="button">Редактировать</button>
                     <p class="text-secondary small mt-3 mb-0">Только для научных исследований (Research Use Only).</p>
                 </div>
-            </div>
             </div>
             </section>
             `
