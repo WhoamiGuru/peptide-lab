@@ -63,6 +63,10 @@ window.onload = function () {
     Object.keys(operations).forEach(id => {
         document.getElementById(id).onclick = function () {
             if (a === '') return;
+            // цепочка 12 + 3 + 4: перед новой операцией досчитываем предыдущую (12 + 3)
+            if (selectedOperation && b !== '') {
+                if (!calculate()) return;
+            }
             selectedOperation = operations[id];
         };
     });
@@ -105,10 +109,9 @@ window.onload = function () {
         outputElement.innerHTML = 0;
     };
 
-    // --- равно ---
-    document.getElementById('btn_op_equal').onclick = function () {
-        if (a === '' || b === '' || !selectedOperation) return;
-
+    // --- вычисление a <операция> b ---
+    // Возвращает false, если результат не число (например, деление на ноль)
+    function calculate() {
         switch (selectedOperation) {
             case 'x':
                 expressionResult = (+a) * (+b);
@@ -131,7 +134,7 @@ window.onload = function () {
             b = '';
             selectedOperation = null;
             outputElement.innerHTML = 'Ошибка';
-            return;
+            return false;
         }
 
         // результат становится первым числом, второе обнуляем
@@ -139,5 +142,12 @@ window.onload = function () {
         b = '';
         selectedOperation = null;
         outputElement.innerHTML = a;
+        return true;
+    }
+
+    // --- равно ---
+    document.getElementById('btn_op_equal').onclick = function () {
+        if (a === '' || b === '' || !selectedOperation) return;
+        calculate();
     };
 };
