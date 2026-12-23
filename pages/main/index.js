@@ -3,7 +3,7 @@ import {FilterBarComponent} from "../../components/filter-bar/index.js";
 import {PeptideCardComponent} from "../../components/peptide-card/index.js";
 import {PeptidePage} from "../peptide/index.js";
 import {peptideStore} from "../../modules/peptideStore.js";
-import {getAverage} from "../../modules/hw1.js";
+import {getAverage, sumOfSquares, getSumAndMultOfArray} from "../../modules/hw1.js";
 
 export class MainPage {
     constructor(parent) {
@@ -37,10 +37,27 @@ export class MainPage {
 
     renderStats(peptides) {
         const stats = document.getElementById('peptide-stats');
-        const averagePurity = getAverage(peptides.map((item) => item.purityPercent));
-        stats.textContent = peptides.length
-            ? `Найдено: ${peptides.length} · средняя чистота: ${averagePurity.toFixed(2)}%`
-            : '';
+        if (!peptides.length) {
+            stats.textContent = '';
+            return;
+        }
+
+        const purities = peptides.map((item) => item.purityPercent);
+        const averagePurity = getAverage(purities);
+
+        // 1.4: сумма цен всех флаконов набора и произведение долей чистоты (совокупная чистота набора)
+        const {sum: kitPrice} = getSumAndMultOfArray(
+            peptides.map((item) => item.pricePerVial)
+        );
+        const purityFractions = getSumAndMultOfArray(purities.map((value) => value / 100));
+
+        // 1.3: сумма квадратов отклонений чистоты от средней — показывает разброс качества в наборе
+        const purityScatter = sumOfSquares(purities.map((value) => value - averagePurity));
+
+        stats.innerHTML =
+            `Найдено: ${peptides.length} · средняя чистота: ${averagePurity.toFixed(2)}%<br>` +
+            `Набор из всех флаконов: ${kitPrice} ₽ · совокупная чистота: ${(purityFractions.mult * 100).toFixed(2)}% · ` +
+            `разброс чистоты (Σ отклонений²): ${purityScatter.toFixed(3)}`;
     }
 
     renderCards() {
